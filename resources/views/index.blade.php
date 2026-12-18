@@ -8,19 +8,22 @@
     .gym { color: #222; background: #fff; font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
     .gym h1, .gym h2, .gym h3, .gym p, .gym a, .gym li, .gym button { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
     .gym a { text-decoration: none; }
-    .gym-header { position: absolute; top: 0; left: 0; right: 0; z-index: 5; }
-    .gym-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1180px; margin: 0 auto; padding: 18px 20px; }
-    .gym-wordmark { color: #fff; font-weight: 800; letter-spacing: 0.04em; font-size: 20px; }
-    .gym-nav { display: flex; gap: 18px; list-style: none; margin: 0; padding: 0; }
-    .gym-nav a { color: #fff; font-size: 13px; letter-spacing: 0.06em; }
+    .gym-header { background: #000; position: relative; z-index: 5; }
+    .gym-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 40px; min-height: 83px; position: relative; }
+    .gym-wordmark { color: #fff; font-weight: 800; letter-spacing: 0.02em; font-size: 42px; line-height: 1; white-space: nowrap; }
+    .gym-nav { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; align-items: center; }
+    .gym-nav a { color: #fff; font-size: 16px; letter-spacing: 0.04em; padding: 8px 12px; }
+    .gym-burger { display: none; width: 25px; height: 25px; padding: 0; border: 0; background: transparent; cursor: pointer; flex-direction: column; justify-content: center; gap: 5px; }
+    .gym-burger span { display: block; width: 25px; height: 2px; background: #fff; }
     .gym-btn { display: inline-block; background: #e00086; color: #fff; padding: 10px 16px; font-size: 13px; font-weight: 700; letter-spacing: 0.04em; border: 0; }
     .gym-btn:hover { background: #b8006c; color: #fff; }
     .gym-btn-line { background: #fff; color: #e00086; border: 1px solid #e00086; }
-    .gym-hero { min-height: 620px; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; background: #2a1020 center / cover no-repeat; position: relative; }
-    .gym-hero::before { content: ""; position: absolute; inset: 0; background: rgba(40, 0, 30, 0.28); }
-    .gym-hero-copy { position: relative; z-index: 1; padding: 120px 20px 60px; }
-    .gym-hero h1 { color: #fff; font-size: 58px; line-height: 0.95; margin: 0 0 16px; font-weight: 800; letter-spacing: 0.02em; }
-    .gym-hero p { margin: 0; font-size: 16px; }
+    .gym-hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; background: #000 center / cover no-repeat; position: relative; overflow: hidden; }
+    .gym-hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+    .gym-hero::before { content: ""; position: absolute; inset: 0; background: rgba(147, 0, 135, 0.19); z-index: 1; }
+    .gym-hero-copy { position: relative; z-index: 2; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; padding: 80px 16px; }
+    .gym-hero h1 { color: #fff; font-size: 92px; line-height: 1.05; margin: 0 0 18px; font-weight: 800; letter-spacing: 0; }
+    .gym-hero p { margin: 0; font-size: 18px; color: #fff; }
     .gym-about { background: #f4f4f4; text-align: center; padding: 72px 20px; }
     .gym-about h2, .gym-cards h2, .gym-tour h2, .gym-find h2 { font-size: 32px; margin: 0 0 12px; letter-spacing: 0.04em; }
     .gym-about p { max-width: 760px; margin: 0 auto 18px; color: #444; line-height: 1.6; }
@@ -29,11 +32,11 @@
     .gym-cards { padding: 28px 20px 10px; }
     .gym-cards .gym-lead { text-align: center; color: #666; }
     .gym-cards .gym-lead a { color: #e00086; }
-    .gym-pass { max-width: 980px; margin: 28px auto; display: grid; grid-template-columns: 1fr 280px; gap: 28px; align-items: center; padding: 28px; }
+    .gym-pass { max-width: 1100px; margin: 28px auto; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; padding: 48px 28px; }
     .gym-pass-pink { background: #fdeff6; }
-    .gym-pass-blue { background: #eef7fb; grid-template-columns: 280px 1fr; }
-    .gym-pass img { width: 100%; height: 220px; object-fit: cover; }
-    .gym-price { color: #e00086; font-weight: 700; }
+    .gym-pass-blue { background: #eef7fb; }
+    .gym-pass img { width: auto; height: auto; max-width: 100%; display: block; margin: 0 auto; }
+    .gym-price { color: #c500b5; font-weight: 700; }
     .gym-pass a { color: #e00086; }
     .gym-quote { min-height: 360px; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; background: #111 center / cover no-repeat; position: relative; }
     .gym-quote::before { content: ""; position: absolute; inset: 0; background: rgba(20, 10, 40, 0.45); }
@@ -62,19 +65,21 @@
     .gym-review h3 { margin: 12px 0 0; }
     .gym-find { text-align: center; padding: 64px 20px 40px; }
     .gym-find p { max-width: 720px; margin: 0 auto 16px; color: #444; }
-    .gym-map { max-width: 760px; height: 220px; margin: 16px auto; background: linear-gradient(#ddd,#ddd) center/100% 10px no-repeat, linear-gradient(#ccc,#ccc) center/10px 100% no-repeat, #eee; display: flex; align-items: flex-end; justify-content: center; padding: 12px; }
-    .gym-map strong { background: #fff; padding: 8px 12px; }
+    .gym-map { display: block; width: min(900px, 100%); height: 400px; min-height: 400px; margin: 16px auto; border: 0; }
     .gym-now { background: #000; color: #fff; text-align: center; padding: 72px 20px; }
     .gym-now h2 { color: #fff; font-size: 36px; letter-spacing: 0.04em; margin: 0 0 18px; }
     .gym-footer { background: #111; color: #ddd; padding: 28px 20px; }
     .gym-footer-bar { max-width: 1040px; margin: 0 auto; display: flex; justify-content: space-between; gap: 16px; align-items: center; }
     .gym-footer a { color: #fff; }
-    .gym-footer ul { display: flex; gap: 14px; list-style: none; margin: 0; padding: 0; }
+    .gym-footer ul { display: flex; flex-wrap: wrap; gap: 14px; list-style: none; margin: 0; padding: 0; max-width: 100%; }
     .gym-copy { background: #f6f6f6; color: #777; text-align: center; margin: 0; padding: 12px; font-size: 13px; }
-    @media (max-width: 800px) {
-        .gym-bar, .gym-pass, .gym-pass-blue, .gym-group-row, .gym-trainer-grid, .gym-footer-bar { display: block; }
-        .gym-hero h1 { font-size: 36px; }
-        .gym-nav { flex-wrap: wrap; margin-top: 8px; }
+    @media (max-width: 1024px) {
+        .gym-burger { display: inline-flex; }
+        .gym-bar { box-sizing: border-box; min-height: 91px; padding: 20px; }
+        .gym-bar > nav { display: none; }
+        .gym-header.is-open .gym-bar > nav { display: block; position: absolute; left: 0; right: 0; top: 100%; background: #000; padding: 8px 20px 16px; z-index: 6; }
+        .gym-header.is-open .gym-nav { display: flex; flex-direction: column; align-items: flex-start; }
+        .gym-pass, .gym-group-row, .gym-trainer-grid, .gym-footer-bar { display: block; }
         .gym-mosaic .tall { height: 180px; grid-row: auto; }
     }
 </style>
@@ -85,6 +90,9 @@
     <header class="gym-header">
         <div class="gym-bar">
             <a class="gym-wordmark" href="#top">FIT POWER</a>
+            <button class="gym-burger" type="button" aria-label="Menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
             <nav aria-label="Primary">
                 <ul class="gym-nav">
                     <li><a href="#top">HOME</a></li>
@@ -94,14 +102,16 @@
                     <li><a href="#classes">CLASSES</a></li>
                 </ul>
             </nav>
-            <a class="gym-btn" href="#pricing">PRICING</a>
         </div>
     </header>
 
-    <section class="gym-hero" style="background-image: linear-gradient(rgba(40,0,30,0.25), rgba(40,0,30,0.35)), url('{{ template_asset('img/gym/hero-portrait.jpg') }}');">
+    <section class="gym-hero" style="background-image: url('{{ template_asset('img/gym/hero-torso.jpg') }}?v=2');">
+        <video autoplay muted loop playsinline poster="{{ template_asset('img/gym/hero-torso.jpg') }}?v=2">
+            <source src="{{ template_asset('img/gym/hero.mp4') }}?v=2" type="video/mp4">
+        </video>
         <div class="gym-hero-copy">
-            <h1>TRAIN BETTER<br>LIVE BETTER</h1>
-            <p>Leave application now and get -20% discount for your first month</p>
+            <h1 style="font-size:92px;color:#ffffff;">TRAIN BETTER<br>LIVE BETTER</h1>
+            <p>Leave application now and get -20% discount<br>for your first month</p>
         </div>
     </section>
 
@@ -122,18 +132,17 @@
         <article class="gym-pass gym-pass-pink">
             <div>
                 <h3>UNLIMITED PASS</h3>
-                <p class="gym-price">€49 per month</p>
+                <p class="gym-price">€ 49 EUR per month</p>
                 <p>Special offer for all ladies. Use all equipment and workouts, plus sauna, massages and solarium at a promotional price. You can also pay online.</p>
             </div>
-            <img src="{{ template_asset('img/gym/runner.jpg') }}" alt="Runner in colored gym light">
+            <img src="{{ template_asset('img/gym/unlimited.jpg') }}?v=2" alt="Runner in colored gym light">
         </article>
         <article class="gym-pass gym-pass-blue">
-            <img src="{{ template_asset('img/gym/rope-woman.jpg') }}" alt="Athlete with a battle rope">
+            <img src="{{ template_asset('img/gym/cross-fit.jpg') }}?v=2" alt="Athlete with a rope and a neon triangle">
             <div>
                 <h3>CROSS FIT PASS</h3>
-                <p class="gym-price">€49 per month</p>
+                <p class="gym-price">€ 49 EUR per month</p>
                 <p>Special offer for all ladies. Use all equipment and workouts, plus sauna, massages and solarium at a promotional price. You can also pay online.</p>
-                <p><a href="#classes">Learn More</a></p>
             </div>
         </article>
     </section>
@@ -171,7 +180,7 @@
 
     <section class="gym-trainers" id="team">
         <h2>START WITH OUR TRAINERS</h2>
-        <p>Knowledgable personal trainers and fun group fitness classes, from the first session.</p>
+        <p>It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.</p>
         <a class="gym-btn" href="#contact">BOOK A TRAINING</a>
         <div class="gym-trainer-grid">
             <img src="{{ template_asset('img/gym/box-jump.jpg') }}" alt="Athlete training on a plyo box">
@@ -190,7 +199,7 @@
     <section class="gym-find" id="contact">
         <h2>FIND YOUR FAVORITE GYM</h2>
         <p>In the heart of Bridge Park in London, FitPower Fitness is focused on delivering integrated health & wellness from the gym to the chiropractor and beyond.</p>
-        <div class="gym-map"><strong>Bridge Park, London</strong></div>
+        <iframe class="gym-map" title="Cupertino" src="https://maps.google.com/maps?f=q&amp;hl=en&amp;q=One+Infinite+Loop%2C+Cupertino%2C+CA+95014%2C+United+States&amp;ie=UTF8&amp;z=14&amp;output=embed"></iframe>
         <p>Lacking motivation to get back into the gym?</p>
         <p>Back in the gym already but feel stagnated? Or maybe you're just looking for new inspiration for a the new year. Whatever your situation, reading words of wisdom from successful people can be super-inspiring.</p>
         <a class="gym-btn gym-btn-line" href="#classes">Our Classes</a>
@@ -215,4 +224,11 @@
     </footer>
     <p class="gym-copy">© All Rights Reserved. FIT POWER</p>
 </div>
+<script>
+    document.querySelector('.gym-burger').addEventListener('click', function () {
+        var header = document.querySelector('.gym-header');
+        var open = header.classList.toggle('is-open');
+        this.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+</script>
 @endsection
