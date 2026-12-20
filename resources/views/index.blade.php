@@ -22,7 +22,7 @@
     .gym-hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
     .gym-hero::before { content: ""; position: absolute; inset: 0; background: rgba(147, 0, 135, 0.19); z-index: 1; }
     .gym-hero-copy { position: relative; z-index: 2; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; padding: 80px 16px; }
-    .gym-hero h1 { color: #fff; font-size: 92px; line-height: 1.05; margin: 0 0 18px; font-weight: 800; letter-spacing: 0; }
+    .gym-hero h1 { color: #fff; font-size: clamp(36px, 11vw, 92px); line-height: 1.05; margin: 0 0 18px; font-weight: 800; letter-spacing: 0; }
     .gym-hero p { margin: 0; font-size: 20px; color: #fff; }
     .gym-about { background: #f4f4f4; text-align: center; padding: 72px 20px; }
     .gym-about h2, .gym-tour h2, .gym-find h2 { font-size: 52px; margin: 0 0 12px; letter-spacing: 0.04em; color: #000; }
@@ -130,7 +130,7 @@
             <source src="{{ template_asset('img/gym/hero.mp4') }}?v=2" type="video/mp4">
         </video>
         <div class="gym-hero-copy">
-            <h1 style="font-size:92px;color:#ffffff;">TRAIN BETTER<br>LIVE BETTER</h1>
+            <h1>TRAIN BETTER<br>LIVE BETTER</h1>
             <p>Leave application now and get -20% discount<br>for your first month</p>
         </div>
     </section>
