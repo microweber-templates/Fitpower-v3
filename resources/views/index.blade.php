@@ -106,6 +106,7 @@
 @endsection
 
 @section('content')
+<div class="edit" rel="content" field="content">
 <div class="gym" id="top">
     <header class="gym-header">
         <div class="gym-bar">
@@ -282,4 +283,5 @@
 })();
 </script>
 
+</div>
 @endsection
